@@ -27,7 +27,8 @@ test('buildHomeHtml: 제목, 총 개수, 필터, 문제 목록, 초기화 버튼
     hasNote: noNote,
     progressText: '완료 0/10 · 평균 시도 0회'
   });
-  assert.ok(html.includes('총 10개 문제'));
+  assert.ok(html.includes('총 12개 문제'));
+  assert.ok(html.includes('학습 언어: JavaScript'));
   assert.ok(html.includes('id="bugTypeFilter"'));
   assert.ok(html.includes('id="levelFilter"'));
   assert.ok(html.includes('data-action="open-problem"'));
@@ -142,6 +143,6 @@ test('progressSummaryText: 완료 수와 평균 시도를 계산한다', () => {
   notes.r1 = { count: 2, records: [] };
   const getNotesFn = function () { return notes; };
   const text = progressSummaryText(problems, isCompletedFn, getNotesFn);
-  assert.ok(text.startsWith('완료 2/10'));
+  assert.ok(text.startsWith('완료 2/12'));
   assert.ok(text.includes('평균 시도'));
 });

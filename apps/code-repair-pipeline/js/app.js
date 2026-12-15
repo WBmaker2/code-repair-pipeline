@@ -118,6 +118,7 @@ export function buildHomeHtml(options) {
   return '<section class="home">' +
     '<h1>코드 수리 파이프라인</h1>' +
     '<p class="home-summary">총 ' + problems.length + '개 문제</p>' +
+    '<p class="home-summary">학습 언어: JavaScript</p>' +
     (progressText ? '<p class="home-summary">' + escapeHtml(progressText) + '</p>' : '') +
     '<div class="home-controls">' +
     '<label for="bugTypeFilter">버그 유형 필터</label>' +

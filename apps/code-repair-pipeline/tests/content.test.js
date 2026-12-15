@@ -12,7 +12,7 @@ const bugTypes = JSON.parse(readFileSync(fileURLToPath(bugTypesUrl), 'utf8'));
 test('문제 목록과 버그 유형 목록이 배열이다', () => {
   assert.ok(Array.isArray(pack));
   assert.ok(Array.isArray(bugTypes));
-  assert.equal(pack.length, 10);
+  assert.equal(pack.length, 12);
   assert.equal(bugTypes.length, 5);
 });
 

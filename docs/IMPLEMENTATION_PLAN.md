@@ -30,7 +30,7 @@
 1. **파일 경로:** 설계 문서의 `apps/code-repair-pipeline/`를 그대로 따른다.
 2. **콘텐츠 로드 방식:** `content/packs/code-repair.json`과 `content/bug-types.json`은 fetch로 로드한다.
 3. **runner 규약:** 코드 마지막 줄이 표현식이면, `code + '\n;return (' + 마지막줄 + ');'`를 함수 본문으로 만들어 실행한다. 마지막 줄이 표현식이 아니면 실행 결과를 `에러: ...`로 표시한다.
-4. **문제 수:** 8개 기본 + 복합 버그 2개(r9, r10) = 10개. 기본 구성은 오타 3(함수명·변수명·구문), 연산자 2(`=` 대신 `==`, `&` 대신 `&&`), 조건 1(조건 누락), 인덱스 1(off-by-one), 초기화 1(미정의 변수), 구문 오류 1.
+4. **문제 수:** 8개 기본 + 복합 버그 2개(r9, r10) + 추가 2개(r11, r12) = 12개. 기본 구성은 오타 3(함수명·변수명·구문), 연산자 2(`=` 대신 `==`, `&` 대신 `&&`), 조건 1(조건 누락), 인덱스 1(off-by-one), 초기화 1(미정의 변수), 구문 오류 1, 추가 인덱스 1(r11), 추가 초기화 1(r12).
 5. **오답노트:** 같은 localStorage 키의 `notes`를 실행 이력 형태로 확장한다. `notes[id]` = `{ count, records: [{ at, before, after, expected }] }`.
 6. **업데이트 내역:** `data/updates.js`(ES 모듈)와 `docs/UPDATELOG.md`에 같은 항목을 둔다.
 7. **오류 메시지 표시:** 런타임 예외·구문 오류가 발생한 문제를 포함해, 모든 실행 결과를 문자열로 표시한다.
@@ -55,7 +55,7 @@ apps/code-repair-pipeline/
 │   ├── runner.js              # 코드 실행 엔진 (순수 함수)
 │   └── storage.js             # localStorage + 메모리 폴백, 진행 상태/오답노트
 ├── content/
-│   ├── packs/code-repair.json # 문제 목록 (10개)
+│   ├── packs/code-repair.json # 문제 목록 (12개)
 │   └── bug-types.json
 ├── data/
 │   └── updates.js
@@ -204,7 +204,7 @@ docs/
 
 - [x] **Step 1: `content/bug-types.json`에 `["오타", "연산자", "조건", "인덱스", "초기화"]` 작성**
 
-- [x] **Step 2: `content/packs/code-repair.json`에 8개 문제 작성**
+- [x] **Step 2: `content/packs/code-repair.json`에 8개 문제 작성(이후 r11, r12 추가)**
 
 각 문제는 `id`, `title`, `language: "javascript"`, `brokenCode`, `fixedCode`, `expectedOutput`, `bugTypes`, `hints`, (선택) `bugLine`을 가진다. `fixedCode` 실행 결과가 `expectedOutput`과 일치하고, `brokenCode` 결과는 다르거나 `에러:`로 시작한다.
 

@@ -7,9 +7,13 @@
     "brokenCode": "function summ(a, b) {\n  return a + b;\n}\nsum(3, 4)",
     "fixedCode": "function sum(a, b) {\n  return a + b;\n}\nsum(3, 4)",
     "expectedOutput": "7",
-    "bugTypes": ["오타"],
+    "bugTypes": [
+      "오타"
+    ],
     "bugLine": 1,
-    "hints": ["함수 선언문의 함수명이 summ로 되어 있다. 함수 호출은 sum을 사용해야 한다."]
+    "hints": [
+      "함수 선언문의 함수명이 summ로 되어 있다. 함수 호출은 sum을 사용해야 한다."
+    ]
   },
   {
     "id": "r2",
@@ -19,9 +23,13 @@
     "brokenCode": "const a = 10;\nconst b = a + a;\nc",
     "fixedCode": "const a = 10;\nconst b = a + a;\nb",
     "expectedOutput": "20",
-    "bugTypes": ["오타"],
+    "bugTypes": [
+      "오타"
+    ],
     "bugLine": 3,
-    "hints": ["변수명이 c로 되어 있다. 같은 줄에서 b를 사용해야 한다."]
+    "hints": [
+      "변수명이 c로 되어 있다. 같은 줄에서 b를 사용해야 한다."
+    ]
   },
   {
     "id": "r3",
@@ -31,9 +39,13 @@
     "brokenCode": "const a = 2;\nlet b = 3;\nif (a = b) {\n  b = b + 10;\n}\na + b",
     "fixedCode": "const a = 2;\nlet b = 3;\nif (a == b) {\n  b = b + 10;\n}\na + b",
     "expectedOutput": "5",
-    "bugTypes": ["연산자"],
+    "bugTypes": [
+      "연산자"
+    ],
     "bugLine": 3,
-    "hints": ["if 조건에서 대입(=) 대신 비교(==)를 사용해야 한다."]
+    "hints": [
+      "if 조건에서 대입(=) 대신 비교(==)를 사용해야 한다."
+    ]
   },
   {
     "id": "r4",
@@ -43,9 +55,13 @@
     "brokenCode": "const a = 1;\nlet b = 2;\nif (a & b) {\n  b = b + 100;\n}\na + b",
     "fixedCode": "const a = 1;\nlet b = 2;\nif (a && b) {\n  b = b + 100;\n}\na + b",
     "expectedOutput": "103",
-    "bugTypes": ["연산자"],
+    "bugTypes": [
+      "연산자"
+    ],
     "bugLine": 3,
-    "hints": ["논리 AND(&&) 대신 비트 AND(&)을 사용하면 조건 결과가 달라진다."]
+    "hints": [
+      "논리 AND(&&) 대신 비트 AND(&)을 사용하면 조건 결과가 달라진다."
+    ]
   },
   {
     "id": "r5",
@@ -55,9 +71,13 @@
     "brokenCode": "let n = 7;\nn",
     "fixedCode": "let n = 7;\nif (n > 5) {\n  n = n + 1;\n}\nn",
     "expectedOutput": "8",
-    "bugTypes": ["조건"],
+    "bugTypes": [
+      "조건"
+    ],
     "bugLine": 2,
-    "hints": ["n > 5 조건이 참이면 n를 1 증가시켜야 한다."]
+    "hints": [
+      "n > 5 조건이 참이면 n를 1 증가시켜야 한다."
+    ]
   },
   {
     "id": "r6",
@@ -67,9 +87,13 @@
     "brokenCode": "const arr = [10, 20, 30];\nconst total = arr[3];\ntotal",
     "fixedCode": "const arr = [10, 20, 30];\nconst total = arr[2];\ntotal",
     "expectedOutput": "30",
-    "bugTypes": ["인덱스"],
+    "bugTypes": [
+      "인덱스"
+    ],
     "bugLine": 2,
-    "hints": ["배열 인덱스는 0부터 시작하므로 arr[2]를 사용해야 한다."]
+    "hints": [
+      "배열 인덱스는 0부터 시작하므로 arr[2]를 사용해야 한다."
+    ]
   },
   {
     "id": "r7",
@@ -79,9 +103,13 @@
     "brokenCode": "function double(x) {\n  return x * 2;\n}\nconst y = double(z)\ny",
     "fixedCode": "function double(x) {\n  return x * 2;\n}\nconst y = double(4)\ny",
     "expectedOutput": "8",
-    "bugTypes": ["초기화"],
+    "bugTypes": [
+      "초기화"
+    ],
     "bugLine": 4,
-    "hints": ["double를 호출할 인자 z가 정의되지 않았다. 4를 전달해야 한다."]
+    "hints": [
+      "double를 호출할 인자 z가 정의되지 않았다. 4를 전달해야 한다."
+    ]
   },
   {
     "id": "r8",
@@ -91,9 +119,13 @@
     "brokenCode": "function sum(a, b {\n  return a + b;\n}\nsum(3, 4)",
     "fixedCode": "function sum(a, b) {\n  return a + b;\n}\nsum(3, 4)",
     "expectedOutput": "7",
-    "bugTypes": ["오타"],
+    "bugTypes": [
+      "오타"
+    ],
     "bugLine": 1,
-    "hints": ["함수 선언의 매개변수 목록에 닫는 괄호가 빠져 구문 오류가 난다."]
+    "hints": [
+      "함수 선언의 매개변수 목록에 닫는 괄호가 빠져 구문 오류가 난다."
+    ]
   },
   {
     "id": "r9",
@@ -103,9 +135,18 @@
     "brokenCode": "function summ(a, b) {\n  return a + b;\n}\nlet n = 7;\nn",
     "fixedCode": "function sum(a, b) {\n  return a + b;\n}\nlet n = 7;\nif (n > 5) {\n  n = n + 1;\n}\nn",
     "expectedOutput": "8",
-    "bugTypes": ["오타", "조건"],
-    "bugLines": [1, 5],
-    "hints": ["함수 선언문의 함수명이 summ로 되어 있다. 함수 호출은 sum을 사용해야 한다.", "n > 5 조건이 참이면 n를 1 증가시켜야 한다."]
+    "bugTypes": [
+      "오타",
+      "조건"
+    ],
+    "bugLines": [
+      1,
+      5
+    ],
+    "hints": [
+      "함수 선언문의 함수명이 summ로 되어 있다. 함수 호출은 sum을 사용해야 한다.",
+      "n > 5 조건이 참이면 n를 1 증가시켜야 한다."
+    ]
   },
   {
     "id": "r10",
@@ -115,8 +156,49 @@
     "brokenCode": "const arr = [10, 20, 30];\nconst total = arr[3];\nconst y = double(4);\nconst w = double(z);\nw",
     "fixedCode": "const arr = [10, 20, 30];\nconst total = arr[2];\nfunction double(x) {\n  return x * 2;\n}\nconst y = double(4);\nconst w = double(4);\nw",
     "expectedOutput": "8",
-    "bugTypes": ["인덱스", "초기화"],
-    "bugLines": [2, 4],
-    "hints": ["배열 인덱스는 0부터 시작하므로 arr[2]를 사용해야 한다.", "double를 호출할 인자 z가 정의되지 않았다. 4를 전달해야 한다."]
+    "bugTypes": [
+      "인덱스",
+      "초기화"
+    ],
+    "bugLines": [
+      2,
+      4
+    ],
+    "hints": [
+      "배열 인덱스는 0부터 시작하므로 arr[2]를 사용해야 한다.",
+      "double를 호출할 인자 z가 정의되지 않았다. 4를 전달해야 한다."
+    ]
+  },
+  {
+    "id": "r11",
+    "title": "배열 인덱스 범위 수정",
+    "level": 2,
+    "language": "javascript",
+    "brokenCode": "const arr = [1, 2, 3, 4];\nconst total = arr[4];\ntotal",
+    "fixedCode": "const arr = [1, 2, 3, 4];\nconst total = arr[3];\ntotal",
+    "expectedOutput": "4",
+    "bugTypes": [
+      "인덱스"
+    ],
+    "bugLine": 2,
+    "hints": [
+      "배열 인덱스는 0부터 시작하므로 arr[3]을 사용해야 한다."
+    ]
+  },
+  {
+    "id": "r12",
+    "title": "변수 초기화 누락 수정",
+    "level": 2,
+    "language": "javascript",
+    "brokenCode": "function square(x) {\n  return x * x;\n}\nconst y = square(z)\ny",
+    "fixedCode": "function square(x) {\n  return x * x;\n}\nconst y = square(4)\ny",
+    "expectedOutput": "16",
+    "bugTypes": [
+      "초기화"
+    ],
+    "bugLine": 4,
+    "hints": [
+      "square를 호출할 인자 z가 정의되지 않았다. 4를 전달해야 한다."
+    ]
   }
 ]

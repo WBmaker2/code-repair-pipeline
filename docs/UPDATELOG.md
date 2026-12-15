@@ -17,3 +17,4 @@
 - QA 체크리스트를 확인된 항목 기준으로 갱신하고, runner·storage·app 테스트에 엣지 케이스·이스케프 검증을 추가했습니다.
 - GitHub Pages 배포를 위해 저장소 루트에 앱 폴더로 이동하는 리다이렉트 index.html을 추가했습니다.
 - GitHub Pages(https://wbmaker2.github.io/code-repair-pipeline/)로 배포했습니다.
+- 추가 문제 r11(배열 인덱스), r12(변수 초기화)를 추가하고 홈에 학습 언어(JavaScript)를 표시했습니다.
