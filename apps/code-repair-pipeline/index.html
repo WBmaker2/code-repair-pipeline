@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1b2d">
+  <title>코드 수리 파이프라인</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="app">
+    <header class="app-header">
+      <button type="button" class="brand" data-action="home">코드 수리 파이프라인</button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <dialog id="updatesDialog" class="modal">
+    <h2>업데이트 내역</h2>
+    <ol id="updatesList"></ol>
+    <button type="button" id="closeUpdates" data-action="close-updates">닫기</button>
+  </dialog>
+  <div id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
