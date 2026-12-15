@@ -16,3 +16,4 @@
 - npm test 스크립트를 node --test로 조정했습니다. (디렉터리 인자 방식이 이 Node 버전에서 동작하지 않음)
 - QA 체크리스트를 확인된 항목 기준으로 갱신하고, runner·storage·app 테스트에 엣지 케이스·이스케프 검증을 추가했습니다.
 - GitHub Pages 배포를 위해 저장소 루트에 앱 폴더로 이동하는 리다이렉트 index.html을 추가했습니다.
+- GitHub Pages(https://wbmaker2.github.io/code-repair-pipeline/)로 배포했습니다.
