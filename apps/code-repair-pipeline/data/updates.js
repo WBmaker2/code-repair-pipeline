@@ -20,5 +20,12 @@ export const UPDATES = [
       'GitHub Pages(https://wbmaker2.github.io/code-repair-pipeline/)로 배포했습니다.',
       '추가 문제 r11(배열 인덱스), r12(변수 초기화)를 추가하고 홈에 학습 언어(JavaScript)를 표시했습니다.'
     ]
+  },
+  {
+    date: '2026-12-16',
+    items: [
+      '문제 힌트 문구의 조사 오타를 수정했다. (r1, r4, r9, r11)',
+      'QA 체크리스트의 수동 항목(Ctrl+Enter 실행, 코드 복사/공유, prefers-reduced-motion)을 브라우저에서 확인하고 체크리스트를 갱신했다.'
+    ]
   }
 ];
